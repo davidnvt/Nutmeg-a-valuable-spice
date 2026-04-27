@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Nutmeg – a valuable spice | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #b87c4f;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #b87c4f;
+        }
+
+        .inline-input {
+            display: inline-block;
+            width: 130px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .inline-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .inline-input input:focus {
+            border-color: #b87c4f;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(184,124,79,0.2);
+        }
+        .inline-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #b87c4f;
+        }
+
+        .quiz-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            margin-top: 12px;
+        }
+        .quiz-table th, .quiz-table td {
+            border: 1px solid #e2edf5;
+            padding: 12px 10px;
+            vertical-align: top;
+            background: white;
+        }
+        .quiz-table th {
+            background: #f7fafc;
+            font-weight: 700;
+            color: #2c5a6e;
+            width: 28%;
+        }
+        .quiz-table td {
+            color: #1e3a4d;
+            line-height: 1.5;
+        }
+        .table-input {
+            display: inline-block;
+            width: 140px;
+            margin-top: 4px;
+        }
+        .table-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.7rem;
+            border-radius: 30px;
+            border: 1.5px solid #dce5ec;
+            text-align: center;
+            background: white;
+        }
+        .table-input input:focus {
+            border-color: #b87c4f;
+            outline: none;
+        }
+        .exp-row {
+            font-size: 0.7rem;
+            background: #fef5e8;
+            margin-top: 8px;
+            padding: 6px 10px;
+            border-radius: 12px;
+        }
+
+        .btn-submit {
+            background: #b87c4f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #9b623c;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #d4bc9a;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #b87c4f;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+        </div>
+        <h1><i class="fas fa-seedling"></i> NUTMEG – A VALUABLE SPICE</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+
+        <!-- Passage without any bold/italic except scientific name (kept as is) -->
+        <p>The nutmeg tree, <em>Myristica fragrans</em>, is a large evergreen tree native to Southeast Asia. Until the late 18th century, it only grew in one place in the world: a small group of islands in the Banda Sea, part of the Moluccas -- or Spice Islands -- in northeastern Indonesia. The tree is thickly branched with dense foliage of tough, dark green oval leaves, and produces small, yellow, bell-shaped flowers and pale yellow pear-shaped fruits. The fruit is encased in a fleshy husk. When the fruit is ripe, this husk splits into two halves along a ridge running the length of the fruit. Inside is a purple-brown shiny seed, 2-3 cm long by about 2 cm across, surrounded by a lacy red or crimson covering called an 'aril'. These are the sources of the two spices nutmeg and mace, the former being produced from the dried seed and the latter from the aril.</p>
+        <p>Nutmeg was a highly prized and costly ingredient in European cuisine in the Middle Ages, and was used as a flavouring, medicinal, and preservative agent. Throughout this period, the Arabs were the exclusive importers of the spice to Europe. They sold nutmeg for high prices to merchants based in Venice, but they never revealed the exact location of the source of this extremely valuable commodity. The Arab-Venetian dominance of the trade finally ended in 1512, when the Portuguese reached the Banda Islands and began exploiting its precious resources.</p>
+        <p>Always in danger of competition from neighbouring Spain, the Portuguese began subcontracting their spice distribution to Dutch traders. Profits began to flow into the Netherlands, and the Dutch commercial fleet swiftly grew into one of the largest in the world. The Dutch quietly gained control of most of the shipping and trading of spices in Northern Europe. Then, in 1580, Portugal fell under Spanish rule, and by the end of the 16th century the Dutch found themselves locked out of the market. As prices for pepper, nutmeg, and other spices soared across Europe, they decided to fight back.</p>
+        <p>In 1602, Dutch merchants founded the VOC, a trading corporation better known as the Dutch East India Company. By 1617, the VOC was the richest commercial operation in the world. The company had 50,000 employees worldwide, with a private army of 30,000 men and a fleet of 200 ships. At the same time, thousands of people across Europe were dying of the plague, a highly contagious and deadly disease. Doctors were desperate for a way to stop the spread of this disease, and they decided nutmeg held the cure. Everybody wanted nutmeg, and many were willing to spare no expense to have it. Nutmeg bought for a few pennies in Indonesia could be sold for 68,000 times its original cost on the streets of London. The only problem was the short supply. And that's where the Dutch found their opportunity.</p>
+        <p>The Banda Islands were ruled by local sultans who insisted on maintaining a neutral trading policy towards foreign powers. This allowed them to avoid the presence of Portuguese or Spanish troops on their soil, but it also left them unprotected from other invaders. In 1621, the Dutch arrived and took over. Once securely in control of the Bandas, the Dutch went to work protecting their new investment. They concentrated all nutmeg production into a few easily guarded areas, uprooting and destroying any trees outside the plantation zones. Anyone caught growing a nutmeg seedling or carrying seeds without the proper authority was severely punished. In addition, all exported nutmeg was covered with lime to make sure there was no chance a fertile seed which could be grown elsewhere would leave the islands. There was only one obstacle to Dutch domination. One of the Banda Islands, a sliver of land called Run, only 3km long by less than 1km wide, was under the control of the British. After decades of fighting for control of this tiny island, the Dutch and British arrived at a compromise settlement, the Treaty of Breda, in 1667. Intent on securing their hold over every nutmeg-producing island, the Dutch offered a trade: if the British would give them the island of Run, they would in turn give Britain a distant and much less valuable island in North America. The British agreed. That other island was Manhattan, which is how New Amsterdam became New York. The Dutch now had a monopoly over the nutmeg trade which would last for another century.</p>
+        <p>Then, in 1770, a Frenchman named Pierre Poivre successfully smuggled nutmeg plants to safety in Mauritius, an island off the coast of Africa. Some of these were later exported to the Caribbean where they thrived, especially on the island of Grenada. Next, in 1778, a volcanic eruption in the Banda region caused a tsunami that wiped out half the nutmeg groves. Finally, in 1809, the British returned to Indonesia and seized the Banda Islands by force. They returned the islands to the Dutch in 1817, but not before transplanting hundreds of nutmeg seedlings to plantations in several locations across southern Asia. The Dutch nutmeg monopoly was over.</p>
+        <p>Today, nutmeg is grown in Indonesia, the Caribbean, India, Malaysia, Papua New Guinea and Sri Lanka, and world nutmeg production is estimated to average between 10,000 and 12,000 tonnes per year.</p>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS (exact wording from passage, one word/number)
+    const correctAnswers = {
+        q1: "oval", q2: "husk", q3: "seed", q4: "mace",
+        q5: "FALSE", q6: "NOT GIVEN", q7: "TRUE",
+        q8: "Arabs", q9: "plague", q10: "lime", q11: "Run", q12: "Mauritius", q13: "tsunami"
+    };
+
+    function isAnswerCorrect(qId, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        const expected = correctAnswers[qId];
+        if (!expected) return false;
+        return userVal.toString().trim().toLowerCase() === expected.toLowerCase();
+    }
+
+    function getExplanation(qId) {
+        const explanations = {
+            q1: "Paragraph 1: 'dense foliage of tough, dark green oval leaves' → leaves are 'oval' in shape.",
+            q2: "Paragraph 1: 'The fruit is encased in a fleshy husk. When the fruit is ripe, this husk splits...' → the 'husk' surrounds the fruit.",
+            q3: "Paragraph 1: 'Inside is a purple-brown shiny seed... nutmeg being produced from the dried seed' → 'seed' is used for nutmeg.",
+            q4: "Paragraph 1: 'surrounded by a lacy red or crimson covering called an aril. ... mace from the aril' → 'mace'.",
+            q5: "Paragraph 2: Arabs never revealed exact location, and most Europeans did NOT know where nutmeg grew. Statement says 'most Europeans knew' → FALSE.",
+            q6: "Nowhere does the passage claim the VOC was the world's first major trading company. → NOT GIVEN.",
+            q7: "Paragraph 5 & 6: After Treaty of Breda (1667), Dutch obtained Run island and had monopoly over all nutmeg-producing islands → TRUE.",
+            q8: "Paragraph 2: 'the Arabs were the exclusive importers of the spice to Europe' → 'Arabs'.",
+            q9: "Paragraph 4: 'thousands ... dying of the plague ... nutmeg held the cure' → 'plague'.",
+            q10: "Paragraph 5: 'all exported nutmeg was covered with lime' → 'lime'.",
+            q11: "Paragraph 5 & 6: 'island of Run ... Dutch offered a trade ... British agreed' → 'Run'.",
+            q12: "Paragraph 7: 'smuggled nutmeg plants to safety in Mauritius' → 'Mauritius'.",
+            q13: "Paragraph 7: 'volcanic eruption caused a tsunami that wiped out half the nutmeg groves' → 'tsunami'."
+        };
+        return explanations[qId] || "Refer directly to the passage.";
+    }
+
+    let userAnswers = {
+        q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"",
+        q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // ---------- QUESTIONS 1–4 : Notes completion (ONE WORD ONLY) ----------
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 1–4</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                Write your answers in boxes <strong>1-4</strong> on your answer sheet.
+            </div>
+            <div style="font-size:0.8rem; line-height:1.7;">
+                <p><strong>The nutmeg tree and fruit</strong></p>
+                <p>• the leaves of the tree are <span class="inline-input"><input type="text" id="input-q1" placeholder="1" ${submitted ? 'disabled' : ''} value="${userAnswers.q1}"></span> in shape</p>
+                <p>• the <span class="inline-input"><input type="text" id="input-q2" placeholder="2" ${submitted ? 'disabled' : ''} value="${userAnswers.q2}"></span> surrounds the fruit and breaks open when the fruit is ripe</p>
+                <p>• the <span class="inline-input"><input type="text" id="input-q3" placeholder="3" ${submitted ? 'disabled' : ''} value="${userAnswers.q3}"></span> is used to produce the spice nutmeg</p>
+                <p>• the covering known as the aril is used to produce <span class="inline-input"><input type="text" id="input-q4" placeholder="4" ${submitted ? 'disabled' : ''} value="${userAnswers.q4}"></span></p>
+                <p>• the tree has yellow flowers and fruit</p>
+            </div>
+            <div id="exp-notes-1-4" class="explanation-box"></div>
+        </div>`;
+
+        // ---------- QUESTIONS 5–7 : TRUE / FALSE / NOT GIVEN ----------
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 5–7</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in Reading Passage 1?<br><br>
+                In boxes <strong>5-7</strong> on your answer sheet, write:<br><br>
+                <strong>TRUE</strong> if the statement agrees with the information<br>
+                <strong>FALSE</strong> if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> if there is no information on this
+            </div>`;
+        const tfStatements = {
+            5: "In the Middle Ages, most Europeans knew where nutmeg was grown.",
+            6: "The VOC was the world's first major trading company.",
+            7: "Following the Treaty of Breda, the Dutch had control of all the islands where nutmeg grew."
+        };
+        for (let i = 5; i <= 7; i++) {
+            const selected = userAnswers[`q${i}`] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // ---------- QUESTIONS 8–13 : Table completion (ONE WORD ONLY) ----------
+        let tableHtml = `<div class="quiz-card">
+            <div class="section-title">📊 Questions 8–13</div>
+            <div class="instruction">
+                <i class="fas fa-table"></i> Complete the table below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                Write your answers in boxes <strong>8-13</strong> on your answer sheet.
+            </div>
+            <table class="quiz-table">
+                <tr><th>Period</th><th>Key events / answers</th></tr>
+                <tr>
+                    <td><strong>Middle Ages</strong></td>
+                    <td>Nutmeg was brought to Europe by the 
+                        <span class="table-input"><input type="text" id="input-q8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>16th century</strong></td>
+                    <td>European nations took control of the nutmeg trade</td>
+                </tr>
+                <tr>
+                    <td><strong>17th century</strong></td>
+                    <td>
+                        Demand for nutmeg grew, as it was believed to be effective against the disease known as the 
+                        <span class="table-input"><input type="text" id="input-q9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span><br>
+                        The Dutch:<br>
+                        - took control of the Banda Islands<br>
+                        - restricted nutmeg production to a few areas<br>
+                        - put <span class="table-input"><input type="text" id="input-q10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span> on nutmeg to avoid it being cultivated outside the islands<br>
+                        - finally obtained the island of <span class="table-input"><input type="text" id="input-q11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span> from the British
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Late 18th century</strong></td>
+                    <td>
+                        <strong>1770</strong> – nutmeg plants were secretly taken to <span class="table-input"><input type="text" id="input-q12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span><br>
+                        <strong>1778</strong> – half the Banda Islands' nutmeg plantations were destroyed by a <span class="table-input"><input type="text" id="input-q13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span>
+                    </td>
+                </tr>
+            </table>
+            <div id="exp-table-8-13" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = notesHtml + tfHtml + tableHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            // Bind inputs for 1-4
+            for (let i = 1; i <= 4; i++) {
+                const inp = document.getElementById(`input-q${i}`);
+                if (inp) inp.addEventListener('input', (e) => userAnswers[`q${i}`] = e.target.value.trim());
+            }
+            // Bind inputs for 8-13
+            for (let i = 8; i <= 13; i++) {
+                const inp = document.getElementById(`input-q${i}`);
+                if (inp) inp.addEventListener('input', (e) => userAnswers[`q${i}`] = e.target.value.trim());
+            }
+            // Bind radios for 5-7
+            for (let i = 5; i <= 7; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        for (let i = 1; i <= 13; i++) {
+            if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+
+        // Show TF explanations (5-7)
+        for (let i = 5; i <= 7; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correct = correctAnswers[`q${i}`];
+                const isCor = (userAnswers[`q${i}`] === correct);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${getExplanation(`q${i}`)}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        // Explanations for 1-4 (notes)
+        let notesDetails = `<strong>📝 Questions 1–4 (Notes completion)</strong><br>`;
+        for (let i = 1; i <= 4; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            const correctVal = correctAnswers[qid];
+            const ok = isAnswerCorrect(qid, userVal);
+            notesDetails += `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: ${correctVal})</div>`;
+            notesDetails += `<div class="word-detail">💡 ${getExplanation(qid)}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes-1-4');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesDetails;
+            notesExpDiv.classList.add('show');
+        }
+
+        // Explanations for 8-13 (table)
+        let tableDetails = `<br><strong>📊 Questions 8–13 (Table completion)</strong><br>`;
+        for (let i = 8; i <= 13; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            const correctVal = correctAnswers[qid];
+            const ok = isAnswerCorrect(qid, userVal);
+            tableDetails += `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: ${correctVal})</div>`;
+            tableDetails += `<div class="word-detail">💡 ${getExplanation(qid)}</div>`;
+        }
+        const tableExpDiv = document.getElementById('exp-table-8-13');
+        if (tableExpDiv) {
+            tableExpDiv.innerHTML = tableDetails;
+            tableExpDiv.classList.add('show');
+        }
+
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        // Disable all inputs & submit button (except reset)
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"",
+            q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
